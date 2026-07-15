@@ -1,0 +1,11 @@
+# ── This Netlify deployment hosts the STAFF DASHBOARD ONLY ──
+# All public website routes are blocked and sent to the login page.
+
+# Allow dashboard routes through (SPA)
+/dashboard/*    /index.html   200
+
+# Allow patient report routes through (QR code links from PDFs)
+/report/*       /index.html   200
+
+# Block everything else — redirect to login
+/*              /dashboard/login   302

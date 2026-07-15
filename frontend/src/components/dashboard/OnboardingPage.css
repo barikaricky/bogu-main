@@ -1,0 +1,352 @@
+/* ═══════════════════════════════════════════════
+   BOGU Diagnostics — Onboarding Styles
+   Company colours: #0d6efd (blue) · #22c55e (green)
+═══════════════════════════════════════════════ */
+
+/* Root container — full-screen, no scroll */
+.ob-root {
+  position: fixed;
+  inset: 0;
+  height: 100svh;
+  overflow: hidden;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: #050d1a;
+  user-select: none;
+}
+
+/* ── Top progress bar ── */
+.ob-progress-track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.15);
+  z-index: 20;
+}
+.ob-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0d6efd, #22c55e);
+  transition: width 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Skip button ── */
+.ob-skip-btn {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  z-index: 25;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #fff;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background 0.2s, transform 0.15s;
+}
+.ob-skip-btn:hover {
+  background: rgba(255, 255, 255, 0.28);
+  transform: scale(1.04);
+}
+
+/* ── Slide ── */
+.ob-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* Slide entrance / exit animations */
+@keyframes obSlideInRight {
+  from { transform: translateX(100%); opacity: 0.4; }
+  to   { transform: translateX(0);   opacity: 1;   }
+}
+@keyframes obSlideInLeft {
+  from { transform: translateX(-100%); opacity: 0.4; }
+  to   { transform: translateX(0);    opacity: 1;   }
+}
+@keyframes obSlideOutLeft {
+  from { transform: translateX(0);    opacity: 1;   }
+  to   { transform: translateX(-60%); opacity: 0;   }
+}
+@keyframes obSlideOutRight {
+  from { transform: translateX(0);   opacity: 1;   }
+  to   { transform: translateX(60%); opacity: 0;   }
+}
+
+.ob-enter {
+  animation: obSlideInRight 0.42s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+.ob-exit-left {
+  animation: obSlideOutLeft 0.42s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+.ob-exit-right {
+  animation: obSlideOutRight 0.42s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* ── Backgrounds ── */
+.ob-bg-image {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+.ob-bg-overlay {
+  position: absolute;
+  inset: 0;
+}
+
+/* Welcome gradient */
+.ob-bg-welcome {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, #001a4d 0%, #0d6efd 45%, #052e16 100%);
+  overflow: hidden;
+}
+
+/* CTA gradient */
+.ob-bg-cta {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(155deg, #052e16 0%, #0d6efd 55%, #001a4d 100%);
+}
+
+/* ── Floating icons (welcome slide) ── */
+@keyframes obFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.25; }
+  50%       { transform: translateY(-18px) rotate(8deg); opacity: 0.45; }
+}
+.ob-float-icon {
+  position: absolute;
+  animation: obFloat 4s ease-in-out infinite;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.4));
+  pointer-events: none;
+}
+
+/* ── Content card ── */
+@keyframes obFadeUp {
+  from { transform: translateY(28px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+.ob-content {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  padding: 28px 24px 96px;
+  background: linear-gradient(
+    to top,
+    rgba(5, 13, 26, 0.98) 0%,
+    rgba(5, 13, 26, 0.90) 60%,
+    rgba(5, 13, 26, 0.0) 100%
+  );
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  animation: obFadeUp 0.55s 0.1s both;
+}
+
+/* Logo on welcome slide */
+.ob-logo {
+  width: 140px;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(13, 110, 253, 0.5);
+  margin-bottom: 4px;
+}
+
+/* Text block */
+.ob-text-block {
+  text-align: center;
+  max-width: 480px;
+  padding: 0 8px;
+}
+.ob-subtitle {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #22c55e;
+  margin: 0 0 6px;
+}
+.ob-title {
+  font-size: clamp(1.3rem, 4.5vw, 2rem);
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 10px;
+  line-height: 1.2;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+.ob-desc {
+  font-size: clamp(0.82rem, 2.4vw, 0.96rem);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.82);
+  margin: 0;
+}
+
+/* ── CTA Buttons ── */
+@keyframes obBtnPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.45); }
+  50%       { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
+}
+.ob-cta-buttons {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+  max-width: 360px;
+}
+.ob-btn-signin,
+.ob-btn-register {
+  flex: 1;
+  min-width: 130px;
+  padding: 14px 20px;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.18s, opacity 0.18s;
+}
+.ob-btn-signin {
+  background: linear-gradient(135deg, #0d6efd, #0a58ca);
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(13, 110, 253, 0.5);
+  animation: obBtnPulse 2.4s ease-in-out 0.6s infinite;
+}
+.ob-btn-register {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(34, 197, 94, 0.4);
+}
+.ob-btn-signin:hover,
+.ob-btn-register:hover {
+  transform: translateY(-2px) scale(1.03);
+  opacity: 0.93;
+}
+.ob-btn-signin:active,
+.ob-btn-register:active {
+  transform: scale(0.97);
+}
+
+/* ── Bottom nav ── */
+.ob-bottom-nav {
+  position: absolute;
+  bottom: 28px;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 0 20px;
+}
+
+/* Arrows */
+.ob-arrow {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 1.5rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background 0.2s, transform 0.18s, border-color 0.2s;
+  flex-shrink: 0;
+}
+.ob-arrow:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+.ob-arrow:not(:disabled):hover {
+  background: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.55);
+  transform: scale(1.1);
+}
+.ob-arrow-finish {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  border-color: #22c55e;
+  font-size: 1.1rem;
+  animation: obBtnPulse 2s ease-in-out infinite;
+}
+
+/* Dots */
+.ob-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ob-dot {
+  height: 8px;
+  width: 8px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.3);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: width 0.32s cubic-bezier(0.4, 0, 0.2, 1), background 0.25s;
+}
+.ob-dot-active {
+  width: 26px;
+  background: linear-gradient(90deg, #0d6efd, #22c55e);
+}
+
+/* ── Desktop enhancements ── */
+@media (min-width: 768px) {
+  .ob-content {
+    padding: 36px 40px 96px;
+    background: linear-gradient(
+      to top,
+      rgba(5, 13, 26, 0.97) 0%,
+      rgba(5, 13, 26, 0.85) 55%,
+      rgba(5, 13, 26, 0.0) 100%
+    );
+  }
+  .ob-logo {
+    width: 180px;
+  }
+  .ob-cta-buttons {
+    max-width: 440px;
+  }
+  .ob-btn-signin,
+  .ob-btn-register {
+    padding: 16px 28px;
+    font-size: 1.05rem;
+  }
+  .ob-bottom-nav {
+    bottom: 36px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ob-content {
+    /* Glass card on large screens */
+    max-width: 560px;
+    margin: 0 auto 110px;
+    padding: 36px 40px 36px;
+    border-radius: 24px 24px 0 0;
+    background: rgba(5, 13, 30, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(18px);
+  }
+  .ob-skip-btn {
+    top: 24px;
+    right: 30px;
+    font-size: 0.88rem;
+    padding: 8px 20px;
+  }
+}

@@ -1,0 +1,342 @@
+.page-loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #00a087 0%, #00c9a7 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  animation: fadeOut 0.5s ease-out 2s forwards;
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.loader-container {
+  text-align: center;
+  position: relative;
+}
+
+/* Medical Cross Animation */
+.medical-cross {
+  width: 80px;
+  height: 80px;
+  position: relative;
+  margin: 0 auto 2rem;
+  animation: rotate360 3s linear infinite;
+}
+
+@keyframes rotate360 {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.cross-vertical,
+.cross-horizontal {
+  position: absolute;
+  background: white;
+  border-radius: 4px;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+.cross-vertical {
+  width: 20px;
+  height: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: pulseVertical 1.5s ease-in-out infinite;
+}
+
+.cross-horizontal {
+  width: 80px;
+  height: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  animation: pulseHorizontal 1.5s ease-in-out infinite;
+}
+
+@keyframes pulseVertical {
+  0%, 100% {
+    height: 80px;
+    opacity: 1;
+  }
+  50% {
+    height: 60px;
+    opacity: 0.7;
+  }
+}
+
+@keyframes pulseHorizontal {
+  0%, 100% {
+    width: 80px;
+    opacity: 1;
+  }
+  50% {
+    width: 60px;
+    opacity: 0.7;
+  }
+}
+
+/* Brand Name Animation */
+.brand-name {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: white;
+  margin-bottom: 0.5rem;
+  letter-spacing: 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.letter {
+  display: inline-block;
+  animation: bounceIn 0.6s ease-out forwards;
+  opacity: 0;
+  text-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.letter-1 {
+  animation-delay: 0.1s;
+}
+
+.letter-2 {
+  animation-delay: 0.2s;
+}
+
+.letter-3 {
+  animation-delay: 0.3s;
+}
+
+.letter-4 {
+  animation-delay: 0.4s;
+}
+
+.Diagnostics-text {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-left: 0.5rem;
+  letter-spacing: 3px;
+  opacity: 0;
+  animation: fadeInSlide 0.8s ease-out 0.5s forwards;
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0) rotate(-180deg);
+  }
+  50% {
+    transform: scale(1.2) rotate(10deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes fadeInSlide {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Tagline */
+.tagline {
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.95);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 2px;
+  opacity: 0;
+  animation: fadeInUp 0.8s ease-out 0.8s forwards;
+  margin-bottom: 2rem;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Loading Bar */
+.loading-bar {
+  width: 300px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  margin: 0 auto;
+  overflow: hidden;
+  opacity: 0;
+  animation: fadeIn 0.5s ease-out 1s forwards;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+.loading-progress {
+  height: 100%;
+  background: linear-gradient(90deg, 
+    rgba(255, 255, 255, 0.8) 0%, 
+    rgba(255, 255, 255, 1) 50%, 
+    rgba(255, 255, 255, 0.8) 100%);
+  border-radius: 10px;
+  animation: loadingProgress 2s ease-in-out infinite;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+@keyframes loadingProgress {
+  0% {
+    width: 0%;
+    transform: translateX(0);
+  }
+  50% {
+    width: 70%;
+  }
+  100% {
+    width: 100%;
+    transform: translateX(0);
+  }
+}
+
+/* Pulse Rings */
+.pulse-rings {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 200px;
+  height: 200px;
+  pointer-events: none;
+}
+
+.pulse-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  border: 3px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  animation: pulseRing 2s ease-out infinite;
+}
+
+.pulse-ring:nth-child(2) {
+  animation-delay: 0.5s;
+}
+
+.pulse-ring:nth-child(3) {
+  animation-delay: 1s;
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: translate(-50%, -50%) scale(0.5);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .medical-cross {
+    width: 60px;
+    height: 60px;
+  }
+
+  .cross-vertical {
+    width: 15px;
+    height: 60px;
+  }
+
+  .cross-horizontal {
+    width: 60px;
+    height: 15px;
+  }
+
+  .brand-name {
+    font-size: 2.5rem;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .Diagnostics-text {
+    font-size: 1rem;
+    margin-left: 0;
+  }
+
+  .tagline {
+    font-size: 1rem;
+  }
+
+  .loading-bar {
+    width: 250px;
+  }
+
+  .pulse-rings {
+    width: 150px;
+    height: 150px;
+  }
+}
+
+@media (max-width: 480px) {
+  .medical-cross {
+    width: 50px;
+    height: 50px;
+  }
+
+  .cross-vertical {
+    width: 12px;
+    height: 50px;
+  }
+
+  .cross-horizontal {
+    width: 50px;
+    height: 12px;
+  }
+
+  .brand-name {
+    font-size: 2rem;
+  }
+
+  .Diagnostics-text {
+    font-size: 0.9rem;
+  }
+
+  .tagline {
+    font-size: 0.9rem;
+  }
+
+  .loading-bar {
+    width: 200px;
+  }
+}
