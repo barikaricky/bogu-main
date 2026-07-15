@@ -1,0 +1,489 @@
+/* ═══════════════════════════════════════════════════════════
+   SmartTemplates.css — Styles for Smart Auto-Populating 
+   Lab & Scan Results Entry, Report Template Tables
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Modal Extension ── */
+.smart-results-modal {
+  max-width: 960px !important;
+  width: 96vw;
+}
+
+.smart-results-modal .dash-modal-body {
+  max-height: 78vh;
+  overflow-y: auto;
+  padding: 20px 24px;
+}
+
+/* ── Patient Info Bar ── */
+.smart-patient-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 16px;
+  background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+}
+
+.smart-patient-name {
+  font-weight: 700;
+  font-size: 15px;
+  color: #166534;
+}
+
+.smart-patient-id {
+  font-size: 12px;
+  font-weight: 600;
+  color: #15803d;
+  background: #dcfce7;
+  padding: 2px 10px;
+  border-radius: 12px;
+}
+
+.smart-patient-test {
+  font-size: 13px;
+  color: #166534;
+  margin-left: auto;
+  font-weight: 600;
+}
+
+/* ── Template Banner ── */
+.smart-template-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  color: #1e40af;
+}
+
+.smart-template-banner svg {
+  flex-shrink: 0;
+  color: #3b82f6;
+}
+
+.smart-template-banner span {
+  flex: 1;
+}
+
+.smart-reload-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: #fff;
+  border: 1px solid #bfdbfe;
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-size: 12px;
+  color: #2563eb;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.smart-reload-btn:hover {
+  background: #dbeafe;
+  border-color: #93c5fd;
+}
+
+/* ── Results Table Wrapper ── */
+.smart-table-wrap {
+  overflow-x: auto;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #fff;
+}
+
+/* ── Results Table ── */
+.smart-results-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.smart-results-table thead th {
+  background: #0f172a;
+  color: #e2e8f0;
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 10px 10px;
+  text-align: left;
+  white-space: nowrap;
+  border: 1px solid #1e293b;
+}
+
+.smart-results-table thead th:first-child {
+  border-radius: 9px 0 0 0;
+}
+
+.smart-results-table thead th:last-child {
+  border-radius: 0 9px 0 0;
+}
+
+/* ── Table Row ── */
+.smart-result-row td {
+  padding: 4px 6px;
+  border: 1px solid #e5e7eb;
+  vertical-align: middle;
+}
+
+.smart-result-row:hover td {
+  background: #f8fafc;
+}
+
+.smart-result-row:last-child td {
+  border-bottom: none;
+}
+
+/* Row highlight colors */
+.row-abnormal td {
+  background: #fffbeb !important;
+}
+
+.row-abnormal:hover td {
+  background: #fef3c7 !important;
+}
+
+.row-critical td {
+  background: #fef2f2 !important;
+}
+
+.row-critical:hover td {
+  background: #fee2e2 !important;
+}
+
+/* ── Smart Inputs (compact inline inputs) ── */
+.smart-input {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #1f2937;
+  background: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-sizing: border-box;
+}
+
+.smart-input:focus {
+  border-color: #22c55e;
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.15);
+  outline: none;
+}
+
+.smart-input-param {
+  font-weight: 500;
+  color: #111827;
+  background: #f9fafb;
+}
+
+.smart-input-value {
+  font-weight: 600;
+  text-align: center;
+  border-color: #d1d5db;
+}
+
+.smart-input-value:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.15);
+}
+
+.input-abnormal {
+  background: #fffbeb;
+  border-color: #f59e0b !important;
+  color: #92400e;
+}
+
+.input-critical {
+  background: #fef2f2;
+  border-color: #dc2626 !important;
+  color: #991b1b;
+}
+
+.smart-input-unit {
+  font-size: 12px;
+  color: #6b7280;
+  text-align: center;
+  max-width: 80px;
+}
+
+.smart-input-ref {
+  font-size: 12px;
+  color: #6b7280;
+  text-align: center;
+}
+
+.smart-input-status {
+  font-size: 12px;
+  min-width: 90px;
+  cursor: pointer;
+}
+
+/* ── Hint Button & Row ── */
+.smart-hint-btn {
+  background: none;
+  border: none;
+  color: #9ca3af;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 50%;
+  line-height: 1;
+  transition: color 0.2s, background 0.2s;
+}
+
+.smart-hint-btn:hover {
+  color: #3b82f6;
+  background: #eff6ff;
+}
+
+.smart-hint-row {
+  background: #f8fafc;
+}
+
+.smart-hint-row td {
+  padding: 0 10px 8px !important;
+  border-bottom: 1px solid #e5e7eb !important;
+}
+
+.smart-hint-box {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.4;
+  margin: 2px 4px;
+  font-weight: 500;
+}
+
+.smart-hint-box.hint-low {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fbbf24;
+}
+
+.smart-hint-box.hint-high {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+}
+
+.smart-hint-box.hint-normal {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
+}
+
+/* ── Remove Row Button ── */
+.smart-remove-btn {
+  background: none;
+  border: none;
+  color: #d1d5db;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 50%;
+  transition: color 0.2s, background 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.smart-remove-btn:hover {
+  color: #dc2626;
+  background: #fef2f2;
+}
+
+/* ── Preview Table ── */
+.smart-preview-table td,
+.smart-preview-table th {
+  padding: 10px 14px !important;
+}
+
+.smart-preview-table td {
+  font-size: 13px;
+}
+
+/* ═══ Responsive ═══ */
+@media (max-width: 768px) {
+  .smart-results-modal {
+    max-width: 100vw !important;
+    width: 100vw;
+    max-height: 100vh;
+    border-radius: 0;
+  }
+
+  .smart-results-modal .dash-modal-body {
+    max-height: calc(100vh - 130px);
+    padding: 14px 12px;
+  }
+
+  .smart-patient-bar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .smart-patient-test {
+    margin-left: 0;
+  }
+
+  .smart-template-banner {
+    flex-wrap: wrap;
+  }
+
+  .smart-results-table {
+    font-size: 12px;
+  }
+
+  .smart-results-table thead th {
+    font-size: 10px;
+    padding: 8px 6px;
+  }
+
+  .smart-result-row td {
+    padding: 3px 4px;
+  }
+
+  /* Prevent iOS/Android zoom on focus — must be ≥16px */
+  .smart-input {
+    padding: 5px 6px;
+    font-size: 16px;
+    min-height: 40px;
+  }
+
+  .smart-input-unit {
+    max-width: 60px;
+  }
+}
+
+@media (max-width: 480px) {
+  .smart-results-table thead th:nth-child(4),
+  .smart-result-row td:nth-child(4),
+  .smart-results-table thead th:nth-child(6),
+  .smart-result-row td:nth-child(6) {
+    display: none;
+  }
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   CONCLUSION / AUTO-GENERATE SUMMARY STYLES
+   ═══════════════════════════════════════════════════════════ */
+
+/* Toolbar above the conclusion textarea */
+.conclusion-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  background: linear-gradient(135deg, #f0f9ff 0%, #eff6ff 100%);
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+}
+
+.conclusion-generate-btn {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+  color: #fff !important;
+  border: none !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.3px;
+  box-shadow: 0 1px 3px rgba(37, 99, 235, 0.25);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.conclusion-generate-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(37, 99, 235, 0.35);
+}
+.conclusion-generate-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.conclusion-toolbar-hint {
+  font-size: 12px;
+  color: #6b7280;
+  font-style: italic;
+}
+
+/* Stats bar showing parameter counts */
+.conclusion-stats-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 8px 14px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.conclusion-stat {
+  font-size: 13px;
+  color: #374151;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.conclusion-stat strong {
+  font-size: 16px;
+  font-weight: 700;
+  min-width: 18px;
+  text-align: center;
+}
+
+.stat-total strong { color: #374151; }
+.stat-normal strong { color: #16a34a; }
+.stat-abnormal strong { color: #f59e0b; }
+.stat-critical strong { color: #dc2626; }
+
+.stat-normal::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #22c55e; margin-right: 2px; }
+.stat-abnormal::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #f59e0b; margin-right: 2px; }
+.stat-critical::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #dc2626; margin-right: 2px; }
+
+/* Conclusion textarea */
+.conclusion-textarea {
+  font-family: 'Segoe UI', 'SF Pro Text', -apple-system, sans-serif;
+  font-size: 13.5px !important;
+  line-height: 1.65 !important;
+  min-height: 120px;
+  resize: vertical;
+  white-space: pre-wrap;
+  background: #fefefe;
+  border: 1.5px solid #d1d5db !important;
+  border-radius: 8px !important;
+  padding: 14px 16px !important;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.conclusion-textarea:focus {
+  border-color: #2563eb !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12) !important;
+  outline: none;
+}
+
+/* Mobile adjustments */
+@media (max-width: 640px) {
+  .conclusion-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .conclusion-toolbar-hint {
+    text-align: center;
+  }
+  .conclusion-stats-bar {
+    gap: 10px;
+    justify-content: center;
+  }
+  .conclusion-textarea {
+    font-size: 13px !important;
+  }
+}

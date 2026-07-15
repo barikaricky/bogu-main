@@ -1,0 +1,41 @@
+{
+  "name": "frontend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "lint": "eslint .",
+    "preview": "vite preview --host",
+    "dev:website": "vite --config vite.config.website.js --host",
+    "dev:dashboard": "vite --config vite.config.dashboard.js --host",
+    "build:website": "vite build --config vite.config.website.js && node -e \"require('fs').renameSync('dist-website/index.website.html','dist-website/index.html')\"",
+    "build:dashboard": "vite build --config vite.config.dashboard.js && node -e \"require('fs').renameSync('dist/index.dashboard.html','dist/index.html')\""
+  },
+  "dependencies": {
+    "@marsidev/react-turnstile": "^1.5.0",
+    "@react-oauth/google": "^0.13.4",
+    "@simplewebauthn/browser": "^13.3.0",
+    "axios": "^1.13.5",
+    "qrcode.react": "^4.2.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-helmet-async": "^2.0.5",
+    "react-icons": "^5.5.0",
+    "react-router-dom": "^7.13.0",
+    "react-toastify": "^11.0.5"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@types/react": "^19.2.5",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.1",
+    "eslint": "^9.39.1",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-react-refresh": "^0.4.24",
+    "globals": "^16.5.0",
+    "sharp": "^0.34.5",
+    "vite": "^7.2.4"
+  }
+}

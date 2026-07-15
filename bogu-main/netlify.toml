@@ -1,0 +1,28 @@
+[build]
+  base = "frontend"
+  command = "npm install && node -e \"const s=require('sharp'),p=require('path'),fs=require('fs'),pub=p.join(process.cwd(),'public'),logo=p.join(process.cwd(),'image/logo/logo_only.jpeg'),stamp=p.join(process.cwd(),'image/logo/stamp.jpeg'),dest=p.join(process.cwd(),'src/components/dashboard'),bg={r:10,g:22,b:40,alpha:1};const stampB64='data:image/jpeg;base64,'+fs.readFileSync(stamp).toString('base64');fs.writeFileSync(dest+'/stampBase64.js','export const STAMP_BASE64 = \\`'+stampB64+'\\`;');Promise.all([s(logo).resize(192,192,{fit:'contain',background:bg}).png().toFile(pub+'/android-chrome-192x192.png'),s(logo).resize(512,512,{fit:'contain',background:bg}).png().toFile(pub+'/android-chrome-512x512.png'),s(logo).resize(180,180,{fit:'contain',background:bg}).png().toFile(pub+'/apple-touch-icon.png'),s(logo).resize(48,48,{fit:'contain',background:bg}).png().toFile(pub+'/favicon.png'),s(logo).resize(32,32,{fit:'contain',background:bg}).png().toFile(pub+'/favicon-32x32.png'),s(logo).resize(16,16,{fit:'contain',background:bg}).png().toFile(pub+'/favicon-16x16.png')]).then(()=>console.log('All icons + stamp generated')).catch(console.error)\" && npm run build:dashboard"
+  publish = "dist"
+
+[build.environment]
+  # Dashboard build — no public website code is included in this deploy
+
+# This site hosts the STAFF DASHBOARD ONLY.
+# Public website routes are blocked.
+
+# Dashboard SPA routes
+[[redirects]]
+  from = "/dashboard/*"
+  to = "/index.html"
+  status = 200
+
+# Patient report routes (QR code links from PDFs)
+[[redirects]]
+  from = "/report/*"
+  to = "/index.html"
+  status = 200
+
+# Block everything else — redirect to login
+[[redirects]]
+  from = "/*"
+  to = "/dashboard/login"
+  status = 302

@@ -1,0 +1,138 @@
+/* ═══════════════════════════════════════
+   Audit Log Page Styles
+   ═══════════════════════════════════════ */
+
+.audit-page { max-width: 1200px; margin: 0 auto; }
+
+/* Header */
+.audit-header {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  flex-wrap: wrap; gap: 16px; margin-bottom: 24px;
+}
+.audit-header h1 { font-size: 22px; font-weight: 700; color: #111827; margin: 0; display: flex; align-items: center; gap: 8px; }
+.audit-subtitle { font-size: 13px; color: #6b7280; margin: 4px 0 0; }
+
+/* KPI */
+.audit-kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px; margin-bottom: 20px;
+}
+.audit-kpi {
+  background: #fff; border-radius: 14px; border: 1px solid #e5e7eb;
+  padding: 18px; display: flex; align-items: center; gap: 14px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.audit-kpi-icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;
+}
+.audit-kpi-icon.blue   { background: #eff6ff; color: #3b82f6; }
+.audit-kpi-icon.green  { background: #f0fdf4; color: #22c55e; }
+.audit-kpi-icon.red    { background: #fef2f2; color: #ef4444; }
+.audit-kpi-icon.purple { background: #faf5ff; color: #a855f7; }
+.audit-kpi-icon.orange { background: #fff7ed; color: #f97316; }
+.audit-kpi-icon.teal   { background: #f0fdfa; color: #14b8a6; }
+.audit-kpi-icon.gray   { background: #f9fafb; color: #6b7280; }
+.audit-kpi-label { font-size: 11px; color: #6b7280; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; margin: 0; }
+.audit-kpi-value { font-size: 22px; font-weight: 700; color: #111827; margin: 2px 0 0; line-height: 1.1; }
+
+/* Toolbar */
+.audit-toolbar { display: flex; gap: 10px; align-items: center; margin-bottom: 16px; flex-wrap: wrap; }
+.audit-search {
+  display: flex; align-items: center; gap: 8px; background: #fff;
+  border: 1px solid #e5e7eb; border-radius: 10px; padding: 8px 14px; flex: 1; min-width: 200px;
+}
+.audit-search input { border: none; outline: none; width: 100%; font-size: 14px; background: transparent; }
+.audit-toolbar select, .audit-toolbar input[type="date"] {
+  padding: 8px 14px; border: 1px solid #e5e7eb; border-radius: 10px;
+  font-size: 13px; background: #fff; color: #374151; cursor: pointer;
+}
+
+/* Log list */
+.audit-list { display: flex; flex-direction: column; gap: 8px; }
+.audit-entry {
+  background: #fff; border-radius: 14px; border: 1px solid #e5e7eb;
+  overflow: hidden; transition: all 0.2s;
+}
+.audit-entry:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+
+.audit-entry-main {
+  display: flex; gap: 14px; padding: 16px; cursor: pointer;
+}
+.audit-action-icon {
+  width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center; font-size: 16px;
+}
+.audit-action-icon.green  { background: #f0fdf4; color: #22c55e; }
+.audit-action-icon.blue   { background: #eff6ff; color: #3b82f6; }
+.audit-action-icon.red    { background: #fef2f2; color: #ef4444; }
+.audit-action-icon.purple { background: #faf5ff; color: #a855f7; }
+.audit-action-icon.orange { background: #fff7ed; color: #f97316; }
+.audit-action-icon.teal   { background: #f0fdfa; color: #14b8a6; }
+.audit-action-icon.gray   { background: #f9fafb; color: #6b7280; }
+
+.audit-entry-body { flex: 1; min-width: 0; }
+.audit-entry-top { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 4px; }
+
+.audit-action-badge {
+  font-size: 11px; padding: 2px 8px; border-radius: 10px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.3px;
+}
+.audit-action-badge.green  { background: #dcfce7; color: #166534; }
+.audit-action-badge.blue   { background: #dbeafe; color: #1d4ed8; }
+.audit-action-badge.red    { background: #fee2e2; color: #dc2626; }
+.audit-action-badge.purple { background: #f3e8ff; color: #7c3aed; }
+.audit-action-badge.orange { background: #ffedd5; color: #c2410c; }
+.audit-action-badge.teal   { background: #ccfbf1; color: #0f766e; }
+.audit-action-badge.gray   { background: #f3f4f6; color: #374151; }
+
+.audit-entity-badge {
+  font-size: 11px; padding: 2px 8px; border-radius: 10px; font-weight: 600;
+  background: #f9fafb; color: #6b7280; border: 1px solid #e5e7eb;
+}
+.audit-entity-id { font-size: 11px; color: #9ca3af; font-family: monospace; }
+
+.audit-description { font-size: 13px; color: #374151; margin: 2px 0; line-height: 1.4; }
+.audit-meta {
+  display: flex; gap: 14px; font-size: 11px; color: #9ca3af; margin-top: 4px; flex-wrap: wrap;
+}
+.audit-meta span { display: flex; align-items: center; gap: 4px; }
+
+/* Changes panel */
+.audit-changes {
+  padding: 12px 16px 16px; background: #f9fafb; border-top: 1px solid #e5e7eb;
+}
+.audit-changes h4 { font-size: 12px; font-weight: 700; color: #374151; margin: 0 0 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+.audit-changes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.audit-change-col { min-width: 0; }
+.audit-change-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #6b7280; display: block; margin-bottom: 4px; }
+.audit-changes pre {
+  font-size: 11px; background: #fff; border: 1px solid #e5e7eb; border-radius: 8px;
+  padding: 10px; overflow-x: auto; max-height: 200px; margin: 0;
+  white-space: pre-wrap; word-break: break-word;
+}
+
+/* Loading / Empty */
+.audit-loading, .audit-empty {
+  text-align: center; padding: 60px 20px; color: #9ca3af; font-size: 14px;
+}
+.audit-empty svg { margin-bottom: 12px; opacity: 0.4; }
+
+/* Pagination */
+.audit-pagination {
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  padding: 16px 0; font-size: 13px; color: #6b7280;
+}
+.audit-pagination button {
+  width: 34px; height: 34px; border-radius: 8px; border: 1px solid #e5e7eb;
+  background: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+.audit-pagination button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .audit-changes-grid { grid-template-columns: 1fr; }
+  .audit-kpi-grid { grid-template-columns: 1fr 1fr; }
+  .audit-toolbar { flex-direction: column; }
+  .audit-search { width: 100%; }
+}

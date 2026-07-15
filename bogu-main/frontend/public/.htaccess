@@ -1,0 +1,13 @@
+# Apache SPA routing for BOGU Diagnostics public website
+# Place this file at the root of your cPanel / shared hosting public_html directory
+# It ensures React's client-side routing works correctly (no 404 on page refresh)
+
+Options -MultiViews
+RewriteEngine On
+
+# If the request is for an existing file or directory, serve it directly
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Otherwise send everything to index.html so React Router handles it
+RewriteRule ^ /index.html [QSA,L]

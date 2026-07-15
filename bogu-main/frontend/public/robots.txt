@@ -1,0 +1,53 @@
+# robots.txt for BOGU Diagnostics Medical Diagnostic Center
+# Last updated: 2026-02-27
+
+User-agent: *
+Allow: /
+Allow: /services
+
+# Block all dashboard / admin routes from indexing
+Disallow: /dashboard
+Disallow: /dashboard/*
+Disallow: /admin/
+Disallow: /api/
+
+# Block report pages (private patient data)
+Disallow: /report/
+
+# Sitemap
+Sitemap: https://www.BOGUDiagnostics.com/sitemap.xml
+
+# Crawl-delay
+Crawl-delay: 1
+
+# Search engine specific rules
+User-agent: Googlebot
+Allow: /
+Disallow: /dashboard
+Disallow: /report/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /dashboard
+Disallow: /report/
+
+User-agent: Slurp
+Allow: /
+Disallow: /dashboard
+Disallow: /report/
+
+# Block AI crawlers from dashboard content
+User-agent: GPTBot
+Allow: /
+Disallow: /dashboard
+Disallow: /report/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /dashboard
+Disallow: /report/
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /dashboard
+Disallow: /report/

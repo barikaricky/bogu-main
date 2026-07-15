@@ -1,0 +1,30 @@
+{
+  "name": "BOGU-Diagnostics",
+  "version": "1.0.0",
+  "description": "BOGU Diagnostics Medical Diagnostic Center - Full Stack Application",
+  "main": "index.js",
+  "scripts": {
+    "install-all": "cd backend && npm install && cd ../frontend && npm install",
+    "dev": "concurrently \"cd backend && npm run dev\" \"cd frontend && npm run dev\"",
+    "dev:website": "cd frontend && npm run dev:website",
+    "dev:dashboard": "cd frontend && npm run dev:dashboard",
+    "build:website": "cd frontend && npm run build:website",
+    "build:dashboard": "cd frontend && npm run build:dashboard",
+    "start-backend": "cd backend && npm start",
+    "dev-backend": "cd backend && npm run dev",
+    "start-frontend": "cd frontend && npm run dev",
+    "build-frontend": "cd frontend && npm run build"
+  },
+  "keywords": [
+    "Diagnostics",
+    "medical",
+    "diagnostic",
+    "healthcare",
+    "MERN"
+  ],
+  "author": "BOGU Diagnostics",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
