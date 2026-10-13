@@ -1,0 +1,103 @@
+.page {
+  display: grid;
+  min-height: 100vh;
+  box-sizing: border-box;
+  place-items: center;
+  padding: 24px;
+  background: #f2f5fb;
+  color: #121a2f;
+  font-family: "DM Sans", sans-serif;
+}
+
+.card {
+  width: min(100%, 560px);
+  box-sizing: border-box;
+  border: 1px solid #dde2ee;
+  border-radius: 20px;
+  padding: clamp(28px, 6vw, 48px);
+  background: #fff;
+  text-align: center;
+  animation: resultEntrance 0.7s ease both;
+}
+
+.icon {
+  display: grid;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 18px;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 34px;
+  font-weight: 700;
+}
+
+.success {
+  background: #e8f5eb;
+  color: #24713b;
+}
+
+.failure {
+  background: #fff0ed;
+  color: #a53b2f;
+}
+
+.brand {
+  margin: 0 0 12px;
+  color: #4169e1;
+  font-family: Outfit, sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.card h1 {
+  margin: 0;
+  font-family: Outfit, sans-serif;
+  font-size: clamp(28px, 5vw, 36px);
+  line-height: 1.15;
+}
+
+.message {
+  margin: 14px 0 0;
+  color: #44506b;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.primaryButton {
+  display: inline-flex;
+  min-height: 50px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  padding: 0 24px;
+  background: #f5d547;
+  color: #121a2f;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.secondaryLink {
+  color: #2a4bb5;
+  font-size: 14px;
+}
+
+@keyframes resultEntrance {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}

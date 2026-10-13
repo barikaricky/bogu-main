@@ -1,0 +1,218 @@
+.screen {
+  position: fixed;
+  z-index: 10000;
+  inset: 0;
+  display: flex;
+  overflow: auto;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: #121a2f;
+  color: #fff;
+  font-family:
+    "Plus Jakarta Sans",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
+  text-align: center;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.45s ease,
+    visibility 0.45s ease;
+}
+
+.leaving {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.backgroundShapes {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.backgroundShapes i {
+  position: absolute;
+  display: block;
+  width: 0;
+  height: 0;
+}
+
+.triangleTop {
+  top: -60px;
+  right: -60px;
+  border-width: 0 320px 320px 0;
+  border-style: solid;
+  border-color: transparent #4169e1 transparent transparent;
+  opacity: 0.18 !important;
+}
+
+.triangleBottom {
+  bottom: -40px;
+  left: -40px;
+  border-width: 220px 0 0 220px;
+  border-style: solid;
+  border-color: transparent transparent transparent #f5d547;
+  opacity: 0.1 !important;
+}
+
+.triangleSide {
+  top: 14%;
+  left: 12%;
+  border-width: 0 0 90px 90px;
+  border-style: solid;
+  border-color: transparent transparent #4169e1 transparent;
+  opacity: 0.12 !important;
+}
+
+.loader {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  max-width: 420px;
+  flex-direction: column;
+  align-items: center;
+}
+
+.mark {
+  display: block;
+  width: 128px;
+  height: auto;
+  overflow: visible;
+  margin-bottom: 26px;
+}
+
+.markBody {
+  clip-path: inset(0 100% 0 0);
+  animation: markWipe 0.9s cubic-bezier(0.65, 0, 0.25, 1) 0.1s forwards;
+}
+
+.markFoot {
+  opacity: 0;
+  transform: translate(28%, 28%);
+  animation: markSlide 0.6s cubic-bezier(0.2, 0.9, 0.3, 1) 0.85s forwards;
+}
+
+.markSpark {
+  transform: scale(0) rotate(-40deg);
+  transform-origin: 100% 0;
+  opacity: 0;
+  animation: markSpark 0.55s cubic-bezier(0.2, 1.6, 0.4, 1) 1.25s forwards;
+}
+
+.wordmark {
+  margin-bottom: 28px;
+  color: #fff;
+  font-family: Outfit, sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  opacity: 0;
+  animation: loaderRise 0.6s ease-out 1.3s forwards;
+}
+
+.progressTrack {
+  width: min(220px, 70vw);
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 14%);
+}
+
+.progressBar {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #4169e1, #f5d547);
+  animation: loadingProgress var(--loading-duration, 3200ms)
+    cubic-bezier(0.4, 0, 0.2, 1) 400ms forwards;
+}
+
+.progressComplete {
+  width: 100%;
+  animation: none;
+  transition: width 0.25s ease;
+}
+
+.status {
+  display: flex;
+  min-height: 22px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 16px 0 0;
+  color: #c3cbe0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.tagline {
+  margin: 26px 0 0;
+  color: #8c98b5;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: loaderRise 0.6s ease-out 1.6s forwards;
+}
+
+@keyframes markWipe {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes markSlide {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes markSpark {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes loaderRise {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes loadingProgress {
+  0% {
+    width: 0;
+  }
+
+  60% {
+    width: 72%;
+  }
+
+  100% {
+    width: 88%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen,
+  .screen *,
+  .screen *::before,
+  .screen *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
